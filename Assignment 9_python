@@ -1,0 +1,77 @@
+#1 Write a function that will open a text file and count the total number of lines of text in that file. Blank lines will be ignored and does not add to the total count.
+def count_lines(filename):
+    file = open(filename, "r")
+    
+    count = 0
+    
+    for line in file:
+        if line.strip() != "":
+            count = count + 1
+    
+    file.close()
+    
+    return count
+#2 Write a function that takes a text file and a specific keyword as its parameters. The function should return a list of line numbers (1-based index) where that keyword appears.
+def find_keyword_lines(filename, keyword):
+    file = open(filename, "r")
+    
+    line_numbers = []
+    line_number = 1
+    
+    for line in file:
+        if keyword in line:
+            line_numbers.append(line_number)
+        line_number = line_number + 1
+    
+    file.close()
+    
+    return line_numbers
+#3 You have a text file where each line contains a name and a score separated by a comma (e.g., Alice,85). Write a program that calculates the average score of all students in the given file.
+def average_score(filename):
+    file = open(filename, "r")
+    
+    total = 0
+    count = 0
+    
+    for line in file:
+        parts = line.strip().split(",")
+        
+        name = parts[0]
+        score = int(parts[1])
+        
+        total = total + score
+        count = count + 1
+    
+    file.close()
+    
+    if count == 0:
+        return 0
+    
+    return total / count
+#4 Write a function that implements the Caesar cipher technique.
+def caesar_cipher(filename, shift, direction):
+    file = open(filename, "r")
+    text = file.read()
+    file.close()
+    
+    result = ""
+    
+    # if shift left then make it negative
+    if direction == "left":
+        shift = -shift
+    
+    for c in text:
+        if c.isupper():
+            x = ord(c) - ord('A')
+            y = (x + shift) % 26
+            new_char = chr(y + ord('A'))
+            result = result + new_char
+        
+        elif c.islower():
+            # same idea as uppercase but with 'a'
+            # TODO: finish this part
+            pass
+        
+        else:
+            # keep other characters the same
+            result = result + c
